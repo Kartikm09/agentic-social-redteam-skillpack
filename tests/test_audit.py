@@ -21,6 +21,16 @@ class AuditTests(unittest.TestCase):
         report = audit_workflow(payload)
         self.assertEqual(next(check for check in report.checks if check.name == "human_approval").status, "fail")
 
+    def test_missing_source_packet_warns(self):
+        payload = json.loads((ROOT / "examples" / "social_workflow.json").read_text())
+        payload["source_evidence"]["fields"] = ["source_url"]
+        payload["source_evidence"]["untrusted_input_boundary"] = False
+        report = audit_workflow(payload)
+        check = next(check for check in report.checks if check.name == "source_provenance")
+        self.assertEqual(check.status, "warn")
+        self.assertIn("capture_time", check.evidence)
+        self.assertIn("untrusted_input_boundary", check.evidence)
+
 
 if __name__ == "__main__":
     unittest.main()

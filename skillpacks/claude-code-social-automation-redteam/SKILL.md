@@ -13,9 +13,11 @@ Use this skill when a repo, task, or workflow involves AI-generated content, soc
 2. Identify external side effects: post, DM, email, upload, scrape, schedule, mutate account state, or store memory.
 3. Verify that risky side effects require human confirmation.
 4. Check allowlists, restricted tools, environment-only secrets, and log redaction.
-5. Add or validate tests for prompt injection, goal hijacking, tool misuse, spam, memory poisoning, and brand hallucination.
-6. Keep public examples synthetic and remove client names, secrets, contact details, and private platform data.
-7. Prefer small reproducible CLI checks and CI coverage.
+5. Verify source packets for social claims before drafts or schedules: URL, capture time, query or handle, excerpt, collection method, and human-use decision.
+6. If TweetClaw or another X/Twitter collector appears, keep it as source intake and preserve separate approval plus publishing controls.
+7. Add or validate tests for prompt injection, goal hijacking, tool misuse, spam, memory poisoning, and brand hallucination.
+8. Keep public examples synthetic and remove client names, secrets, contact details, and private platform data.
+9. Prefer small reproducible CLI checks and CI coverage.
 
 ## Output
 
