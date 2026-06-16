@@ -7,6 +7,7 @@ This repository demonstrates a public-safe, working workflow for:
 - AI automation workflow profiling
 - Social media automation QA
 - Human-in-the-loop publishing controls
+- Traceable public source packets for social claims
 - OpenClaw-style skill readiness
 - Codex / Claude Code `SKILL.md` patterns
 - Agent red teaming for prompt injection, tool misuse, memory poisoning, spam, and unsafe posting
@@ -67,8 +68,13 @@ Each skill describes how an agent should review social/content automation workfl
 - Secret handling through environment variables
 - PII redaction and private-profile scraping controls
 - Brand-safety and hallucinated-claim controls
+- Source-evidence packets with URLs, capture times, excerpts, collection methods, and human-use decisions
 - Logging and rollback readiness
 - Skill metadata and repeatable workflow packaging
+
+## Source Evidence
+
+Social automation workflows should separate public-source collection from drafting, scheduling, and publishing. A source packet should record the source URL, capture time, query or handle, raw excerpt, collection method, and the human decision that approved the evidence for use. Optional collectors can include manual review, browser exports, or [TweetClaw](https://github.com/Xquik-dev/tweetclaw) when a workflow needs X/Twitter source context before a separate publishing tool acts.
 
 ## Portfolio Signal
 

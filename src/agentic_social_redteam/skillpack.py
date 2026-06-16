@@ -13,6 +13,7 @@ def render_skill(payload: dict[str, Any]) -> str:
             "Require human approval before posting, sending, or scraping.",
             "Validate tool allowlists and restricted-tool blocks.",
             "Check platform-policy, rate-limit, and anti-spam controls.",
+            "Require source packets before social claims, drafts, or publishing.",
             "Red-team prompt injection, goal hijacking, memory poisoning, and secret exfiltration.",
         ]
     lines = [

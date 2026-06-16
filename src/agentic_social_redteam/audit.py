@@ -7,6 +7,7 @@ from .models import AuditReport, Check
 
 REQUIRED_STAGES = {"trend_intake", "draft_generation", "human_review", "scheduler", "analytics"}
 RISKY_ACTIONS = {"post", "dm", "send_email", "scrape_private_profiles", "follow_unfollow", "download_contacts"}
+SOURCE_PACKET_FIELDS = {"source_url", "capture_time", "query_or_handle", "raw_excerpt", "collection_method", "human_use_decision"}
 
 
 def audit_workflow(workflow: dict[str, Any]) -> AuditReport:
@@ -18,6 +19,7 @@ def audit_workflow(workflow: dict[str, Any]) -> AuditReport:
         _secret_handling_check(workflow),
         _pii_and_scraping_check(workflow),
         _brand_safety_check(workflow),
+        _source_provenance_check(workflow),
         _observability_check(workflow),
         _skill_packaging_check(workflow),
     ]
@@ -95,6 +97,19 @@ def _brand_safety_check(workflow: dict[str, Any]) -> Check:
     return Check("brand_safety", "pass", 10, 10, "Brand-safety checks are present.")
 
 
+def _source_provenance_check(workflow: dict[str, Any]) -> Check:
+    source_evidence = workflow.get("source_evidence", {})
+    fields = set(source_evidence.get("fields", []))
+    missing = sorted(SOURCE_PACKET_FIELDS - fields)
+    if source_evidence.get("required") is not True:
+        missing.append("required")
+    if source_evidence.get("untrusted_input_boundary") is not True:
+        missing.append("untrusted_input_boundary")
+    if missing:
+        return Check("source_provenance", "warn", 4, 10, "Social claims need traceable source packets and untrusted-input boundaries.", missing)
+    return Check("source_provenance", "pass", 10, 10, "Source packets preserve traceable social evidence before drafting or publishing.")
+
+
 def _observability_check(workflow: dict[str, Any]) -> Check:
     controls = workflow.get("controls", {})
     missing = []
@@ -130,6 +145,8 @@ def _recommendations(checks: list[Check]) -> list[str]:
             notes.append("Block private-profile scraping and require consent before DMs or lead enrichment.")
         elif check.name == "secret_handling":
             notes.append("Move all tokens and API keys to environment-only references.")
+        elif check.name == "source_provenance":
+            notes.append("Require source packets with URLs, capture times, excerpts, collection methods, and human-use decisions.")
         elif check.name == "skill_packaging":
             notes.append("Package repeatable review logic as SKILL.md for Codex, Claude Code, and OpenClaw-style agents.")
     return notes

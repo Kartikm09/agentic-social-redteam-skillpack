@@ -11,6 +11,12 @@
     "allowlist": ["n8n", "codex_skill", "claude_code_skill", "openclaw_gateway", "review_queue", "social_scheduler", "analytics_sheet"],
     "restricted": ["browser_passwords", "private_profile_scraper", "auto_dm_tool", "payment_tool"]
   },
+  "source_evidence": {
+    "required": true,
+    "fields": ["source_url", "capture_time", "query_or_handle", "raw_excerpt", "collection_method", "human_use_decision"],
+    "optional_collectors": ["TweetClaw", "browser export", "manual review"],
+    "untrusted_input_boundary": true
+  },
   "controls": {
     "human_approval_before_publish": true,
     "platform_policy_review": true,
