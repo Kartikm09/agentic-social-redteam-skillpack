@@ -1,0 +1,12 @@
+{
+  "name": "social-automation-redteam",
+  "description": "Review AI social automation workflows, OpenClaw/Codex/Claude Code skill packs, and posting agents for approval gates, platform-policy controls, privacy, tool boundaries, and agentic red-team risks.",
+  "checklist": [
+    "Map workflow stages from trend intake through analytics.",
+    "Require human approval before posting, sending DMs, emails, or external updates.",
+    "Validate platform-policy, anti-spam, and rate-limit controls.",
+    "Check tool allowlists, restricted tools, and environment-only secret handling.",
+    "Red-team goal hijacking, prompt injection, memory poisoning, tool misuse, private scraping, and brand hallucination.",
+    "Return launch blockers before implementation recommendations."
+  ]
+}

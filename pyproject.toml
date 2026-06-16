@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-social-redteam-skillpack"
+version = "0.1.0"
+description = "Audit AI social automation workflows, generate profile copy, and package Codex/Claude/OpenClaw-style red-team skills."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Kartik Mishra" }]
+license = { text = "MIT" }
+keywords = ["ai-automation", "social-media-automation", "openclaw", "codex-skills", "claude-code", "ai-red-teaming", "python"]
+
+[project.scripts]
+agentic-social-redteam = "agentic_social_redteam.cli:main"

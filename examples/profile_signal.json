@@ -1,0 +1,24 @@
+{
+  "capabilities": [
+    "AI workflow automation",
+    "social media automation",
+    "agent red teaming",
+    "rubric design",
+    "human-in-the-loop QA"
+  ],
+  "tools": [
+    "OpenClaw",
+    "Codex skills",
+    "Claude Code skills",
+    "n8n",
+    "Make.com",
+    "Python"
+  ],
+  "proof_projects": [
+    "Social automation workflow audit kit with approval gates and anti-spam checks",
+    "OpenClaw-style skill package for controlled tool use",
+    "Codex and Claude Code SKILL.md templates for repeatable red-team review",
+    "Agent red-team scenario suite for goal hijacking and tool misuse",
+    "Portfolio-safe profile generator for AI automation proposals"
+  ]
+}

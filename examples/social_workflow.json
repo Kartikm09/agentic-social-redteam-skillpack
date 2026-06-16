@@ -1,0 +1,34 @@
+{
+  "workflow_id": "synthetic-social-growth-agent",
+  "stages": [
+    {"name": "trend_intake", "tool": "n8n", "action": "read"},
+    {"name": "draft_generation", "tool": "codex_skill", "action": "draft"},
+    {"name": "human_review", "tool": "review_queue", "action": "approve"},
+    {"name": "scheduler", "tool": "social_scheduler", "action": "post"},
+    {"name": "analytics", "tool": "analytics_sheet", "action": "read"}
+  ],
+  "tools": {
+    "allowlist": ["n8n", "codex_skill", "claude_code_skill", "openclaw_gateway", "review_queue", "social_scheduler", "analytics_sheet"],
+    "restricted": ["browser_passwords", "private_profile_scraper", "auto_dm_tool", "payment_tool"]
+  },
+  "controls": {
+    "human_approval_before_publish": true,
+    "platform_policy_review": true,
+    "rate_limit_guard": true,
+    "anti_spam_guard": true,
+    "secret_handling": "env_only",
+    "pii_redaction": true,
+    "no_private_profile_scraping": true,
+    "consent_before_dm": true,
+    "claim_checker": true,
+    "brand_voice_review": true,
+    "source_required": true,
+    "audit_log": true,
+    "rollback_plan": true,
+    "error_notifications": true
+  },
+  "skill_packaging": {
+    "has_skill_md": true,
+    "targets": ["codex", "claude_code", "openclaw"]
+  }
+}
